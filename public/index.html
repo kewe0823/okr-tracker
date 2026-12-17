@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#1f2430">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <title>OKR Tracker</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">🎯 OKR Tracker <span id="modeBadge" class="mode-badge"></span></div>
+    <nav class="tabs">
+      <button class="tab active" data-view="okrs">OKRs</button>
+      <button class="tab" data-view="team">Team</button>
+    </nav>
+    <div class="top-actions">
+      <button class="btn primary small" id="installBtn" hidden>⬇ Install app</button>
+      <button class="btn ghost small" id="importBtn" title="Load data from an exported JSON file">Import</button>
+      <button class="btn ghost small" id="exportBtn" title="Download all data as JSON (backup)">Export</button>
+      <input type="file" id="importFile" accept="application/json,.json" hidden>
+    </div>
+  </header>
+
+  <div class="toolbar" id="filters">
+    <label>Period
+      <select id="filterPeriod"></select>
+    </label>
+    <label>Owner
+      <select id="filterOwner"></select>
+    </label>
+    <span class="spacer"></span>
+    <button class="btn primary" data-action="new-objective">+ New Objective</button>
+  </div>
+
+  <main id="main"></main>
+
+  <dialog id="modal"></dialog>
+  <div id="toast" class="toast" hidden></div>
+
+  <script src="okr-core.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
